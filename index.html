@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#152d34">
+<meta name="robots" content="noindex,nofollow">
+<title>等我忙完就发 · 苏祁的发条小城</title>
+<link rel="icon" href="duck.webp">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="rooms.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m-6 0 6-6"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 20V5q0-2 2-2h14v14H7q-3 0-3 2t3 2h13M9 3v14m4-9h4m-4 4h3"/></symbol>
+<symbol id="tool" viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 18h9m4 0h5M3 12h11m4 0h3"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="14" cy="18" r="2"/></symbol>
+<symbol id="stamp" viewBox="0 0 24 24"><path d="M4 21h16M3 17v-3q0-1 2-1h4l-1-6a4 4 0 1 1 8 0l-1 6h4q2 0 2 1v3Z"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 .9-5.2 5 .9 7-5.7-3.6-6 3.6 1.1-7-5.1-5 7-1Z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="2"/><path d="m3 7 9 7 9-7"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="loc" viewBox="0 0 24 24"><path d="M12 22S4 14 4 10a8 8 0 0 1 16 0c0 4-8 12-8 12Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="focus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v6m0 10v6M1 12h6m10 0h6"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3v.1"/></symbol>
+</defs></svg>
+<main id="shell" aria-label="发条小城游戏机">
+<header>
+<div class="brand"><i></i><div><h1>等我忙完就发</h1><p>SUQI&nbsp; • &nbsp;22ND BIRTHDAY</p></div></div>
+<div class="grill" aria-hidden="true"></div>
+<button id="mascot" data-act="help" aria-label="小鸭邮差的玩法指南" title="玩法指南"><img src="duck.webp" alt=""></button>
+<div class="power"><b></b> POWER</div>
+<nav>
+<button data-act="sound" class="cap" aria-label="打开音效" title="打开音效" id="audio"><svg class="ico"><use href="#mute"/></svg></button>
+<button data-act="settings" class="cap" aria-label="天气与换装" title="天气与换装"><svg class="ico"><use href="#tool"/></svg></button>
+<button data-act="album" class="cap wide"><svg class="ico"><use href="#book"/></svg>回忆册</button>
+</nav>
+</header>
+<div id="rim">
+<div id="screen">
+<canvas id="city" tabindex="0" aria-label="小城地图。用方向键、WASD 或点街道移动。走到门口或物品旁按 F，按 B 查看或收起地图。"></canvas>
+<div id="markers"></div>
+<div id="counter">
+<button data-act="passport" id="stats" aria-label="查看邮戳册"><svg class="ico"><use href="#stamp"/></svg><span>邮戳</span> <b>0 / 8</b></button>
+<button data-act="ducks" id="mission" hidden></button>
+</div>
+<div id="zoom"><button data-act="zoomin" aria-label="放大">+</button><button data-act="zoomout" aria-label="缩小">−</button><button data-act="focus" aria-label="回到角色"><svg class="ico"><use href="#focus"/></svg></button></div>
+<button id="help" data-act="help" aria-label="玩法说明">?</button>
+<div id="info" role="status"></div>
+<div id="loading"><span>正在给鸭鸭上发条…</span></div>
+</div>
+</div>
+<footer>
+<div id="pad" role="group" aria-label="按住方向移动">
+<div class="cross"></div>
+<button class="up" data-dir="u" aria-label="向上"></button><button class="left" data-dir="l" aria-label="向左"></button><button class="right" data-dir="r" aria-label="向右"></button><button class="down" data-dir="d" aria-label="向下"></button><strong></strong>
+</div>
+<div class="instruction">W A S D<br><span>移动</span></div>
+<div id="readout" role="status" aria-live="polite"><canvas width="27" height="25" id="portrait"></canvas><span><b id="near">生日蛋糕店</b><span id="assist">按 F 和店长说话</span></span></div>
+<div id="ab"><div><button id="btnB" data-act="map" aria-label="B 打开地图">B</button><b>地图</b></div><div><button id="btnF" data-act="interact" aria-label="F 互动" aria-keyshortcuts="F">F</button><b id="fText">互动</b></div></div>
+</footer>
+<div class="bolt bl"></div><div class="bolt br"></div>
+</main>
+<dialog id="panel" aria-label="发条小城"><div id="sheet"></div></dialog>
+<dialog id="lightbox" aria-label="灯箱"><div id="lightcontent"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>请用打开 JavaScript 的浏览器运行这台游戏机。</noscript>
+<script src="events.js"></script>
+<script src="base.js"></script>
+<script src="media.js"></script>
+<script src="town.js"></script>
+<script src="book.js"></script>
+<script src="games.js"></script>
+<script src="issue.js"></script>
+<script src="play.js"></script>
+</body>
+</html>
